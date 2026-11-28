@@ -7,7 +7,7 @@
 **EN** – Interactive demo of the **Aurora** project: the *Aurora Pulse* dashboard for Home Assistant, kids' dashboards (tasks with parent approval) and the *Aurora Guard* parental-control app. It runs entirely in the browser on a **made-up home** (a fictional family, invented devices and coordinates). It does not connect to a real Home Assistant and sends no data anywhere.
 
 ## Co zobaczysz / What you can try
-- **Pulse · tablet / telefon** – ekran główny, Puls domu (wstęga zamieniająca się w znak statusu), pokoje, światła, kalendarz, pogoda, klimat, zadania; ~10 motywów (Matrix, Jarvis, Vice City, Hologram, Strumienie, **Tech 3D**…).
+- **Pulse · tablet / telefon** – ekran główny, Puls domu (wstęga zamieniająca się w znak statusu), pokoje z wykresami 24 h, światła, kalendarz, pogoda, klimat, zadania oraz wszystkie widoki z menu: **Szkoła** (wymyśleni uczniowie: oceny, plan, sprawdziany, frekwencja, wiadomości), **Multimedia**, **Radio** (wymyślone stacje), **Program TV** (wymyślone kanały), **Historia**, **Serwer**, **Formuła 1** (wymyślone zespoły), **Asystent** (proste polecenia) i **Aurora Guard**; ~10 motywów (Matrix, Jarvis, Vice City, Hologram, Strumienie, **Tech 3D**…).
 - **Aurora Guard** – widok rodzica (blokady, limity czasu, statystyki z historią, lokalizacja, „znajdź telefon”, wiadomość na ekran) połączony z symulowanym telefonem dziecka: prośba o więcej czasu → akceptacja w Pulse.
 - **Stan domu w podglądzie** – przełącznik nad zakładkami: ✔ Wszystko OK, ⚠ Uwagi (słabe baterie, wilgoć, chłód, zły PM2.5, otwarte drzwi), 🚨 Alarm (gaz, zalanie, syrena). Wszystkie ramki reagują razem.
 - **Manager i moduły** – dashboard podstawowy oraz moduły opcjonalne (Zadania, Aurora Guard, Formuła 1, Radio, Program TV) z notatkami o wymaganiach; zaznaczenie modułu zmienia menu „Więcej” w podglądzie.
@@ -17,7 +17,7 @@
 Strona jest statyczna (GitHub Pages). Lokalnie: `python3 -m http.server` w tym katalogu i otwórz `http://localhost:8000/`.
 
 ## Jak to działa / How it works
-Karty (`assets/*.js`) to prawdziwe karty projektu, uruchomione na sztucznym obiekcie `hass` (`js/demo-hass.js`: stany, usługi, kalendarz, prognoza, zadania, Aurora Guard). Ramki demo synchronizują się przez `BroadcastChannel`. Konfiguracja domu: `js/demo-config.js`.
+Karty (`assets/*.js`) to prawdziwe karty projektu, uruchomione na sztucznym obiekcie `hass` (`js/demo-hass.js`: stany, usługi, kalendarz, prognoza, zadania, Aurora Guard). Ramki demo synchronizują się przez `BroadcastChannel`. Dane dla widoków dodatkowych (szkoła, multimedia, radio, historia, serwer, F1, asystent, wykresy) generuje `js/demo-data.js`, a uproszczony „Program TV” – `js/demo-tv.js`; wszystko jest zmyślone. Konfiguracja domu: `js/demo-config.js`.
 
 ## Powiązane projekty / Related
 - [Aurora Manager](https://github.com/jaque66/dashboard-aurora-manager) – dodatek do Home Assistanta do tworzenia dashboardów

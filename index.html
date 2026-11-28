@@ -43,10 +43,10 @@
   <button data-s="ok" class="on">✔ Wszystko OK</button><button data-s="warn">⚠ Uwagi</button><button data-s="alarm">🚨 Alarm</button></div>
 <main>
   <section id="sec-tablet" class="on">
-    <p class="lead">Ekran główny dla tabletu na ścianie: zegar, pogoda, <b>Puls domu</b> (animowany pierścień ze statusem i kategoriami), pokoje z temperaturą i obecnością, światła, wydarzenia i szkoła. Dotknij kafelka, pokoju, pierścienia albo ikon w pasku po lewej.</p>
+    <p class="lead">Ekran główny dla tabletu na ścianie: zegar, pogoda, <b>Puls domu</b> (animowany pierścień ze statusem i kategoriami), pokoje z temperaturą i obecnością, światła, wydarzenia i szkoła. Dotknij kafelka, pokoju (wykresy 24 h), pierścienia albo ikon w pasku po lewej: Szkoła (uczniowie, oceny, plan, wiadomości), Multimedia, Radio, Program TV, Historia, Serwer, Formuła 1 i Asystent działają na wymyślonych danych.</p>
     <div class="chips" data-for="f-tablet" id="th-tablet"></div>
     <div class="dev" data-w="1180" data-h="740"><iframe id="f-tablet" data-src="frame.html?v=pulse" width="1180" height="740" title="Aurora Pulse – tablet"></iframe></div>
-    <p class="tip">Wskazówka: dotknij pierścienia w środku, aby zobaczyć szczegóły kategorii; ikony w pasku po lewej otwierają widoki (pogoda, klimat, kalendarz, zadania, Aurora Guard).</p>
+    <p class="tip">Wskazówka: dotknij pierścienia w środku, aby zobaczyć szczegóły kategorii; ikony w pasku po lewej i menu „Więcej” otwierają widoki (szkoła, multimedia, radio, program TV, historia, serwer, Formuła 1, pogoda, klimat, kalendarz, zadania, Aurora Guard). W Asystencie spróbuj: „włącz światło w salonie”, „jaka temperatura w kuchni”, „włącz radio”.</p>
   </section>
 
   <section id="sec-phone">
@@ -85,7 +85,7 @@
     <p class="lead">Aurora Manager tworzy <b>podstawowy dashboard</b> (pokoje, światła, klimat, pogoda, kalendarz, baterie, multimedia) bez dodatkowych integracji. Moduły opcjonalne wybierasz w kreatorze – przy każdym jest notatka, czego wymaga. Zaznacz moduł, aby zobaczyć, jak zmienia dashboard (menu „Więcej”).</p>
     <div class="grid" id="modlist"></div>
     <div class="dev" data-w="1180" data-h="740"><iframe id="f-modules" data-src="frame.html?v=modules" width="1180" height="740" title="Aurora Pulse – moduły"></iframe></div>
-    <p class="tip">Wskazówka: otwórz menu „Więcej” (ikona z kropkami w pasku po lewej), aby zobaczyć widoki włączonych modułów. Radio, Program TV i Formuła 1 wymagają zewnętrznych integracji, których demo nie zawiera – w prawdziwej instalacji Manager wykrywa je i pokazuje, czy są dostępne.</p>
+    <p class="tip">Wskazówka: otwórz menu „Więcej” (ikona z kropkami w pasku po lewej), aby zobaczyć widoki włączonych modułów. Radio, Program TV i Formuła 1 wymagają w prawdziwej instalacji zewnętrznych integracji – tu działają na wymyślonych danych, a Manager przy każdym module pokazuje, czego wymaga.</p>
   </section>
   <section id="sec-kids">
     <p class="lead">Dashboardy dzieci w stylu dopasowanym do dziecka: zadania z akceptacją rodzica, pokój (światła z kolorami i jasnością), pogoda, czujnik obecności. Dziecko zaznacza zadanie – ono czeka na akceptację. Rodzic zatwierdza w Pulse i może przyznać bonusowy czas.</p>
@@ -119,9 +119,9 @@
   var MODS = [
     ['zadania', 'Zadania', true, 'Wymaga list zadań (Local To-do) o nazwach todo.zadania_&lt;dziecko&gt;.'],
     ['guard', 'Aurora Guard', true, 'Wymaga aplikacji Android Aurora Guard na telefonie dziecka oraz konfiguracji w Home Assistant: helpery, szablony webhooka i listy todo z repozytorium aplikacji (katalog homeassistant/).'],
-    ['f1', 'Formuła 1', false, 'Wymaga integracji „F1 Sensor” (HACS). W demo niedostępne.'],
-    ['radio', 'Radio', false, 'Wymaga integracji „Radio RMF ON i ZET” (github.com/jaque66/ha-radio-pl, karta wbudowana). W demo niedostępne.'],
-    ['tv', 'Program TV', false, 'Wymaga integracji „TV guide” (github.com/dariuszpaluch/ha-tv-guide, karta wbudowana) i pliku z listą kanałów. W demo niedostępne.']];
+    ['f1', 'Formuła 1', true, 'Wymaga integracji „F1 Sensor” (HACS). W demo: wymyślone zespoły, kierowcy i wyścigi.'],
+    ['radio', 'Radio', true, 'Wymaga integracji „Radio RMF ON i ZET” (github.com/jaque66/ha-radio-pl, karta wbudowana). W demo: wymyślone stacje i utwory, odtwarzanie na wymyślonych głośnikach.'],
+    ['tv', 'Program TV', true, 'Wymaga integracji „TV guide” (github.com/dariuszpaluch/ha-tv-guide, karta wbudowana) i pliku z listą kanałów. W demo: wymyślone kanały i program (uproszczona karta).']];
   (function () {
     var box = document.getElementById('modlist'), on = {};
     MODS.forEach(function (m) {

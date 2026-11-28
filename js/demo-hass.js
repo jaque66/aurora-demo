@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const CH = 'BroadcastChannel' in window ? new BroadcastChannel('aurora-demo-v1') : null, ID = Math.random().toString(36).slice(2);
-  const ST = {}, TODO = {}, subs = [], listeners = new Set();
+  const ST = {}, TODO = {}, subs = [], listeners = new Set(), EXT = {svc: [], ws: [], api: [], sub: []};   /* EXT: haki dla demo-data.js (dodatkowe usługi, WebSocket, REST, subskrypcje) */
   const two = (n) => String(n).padStart(2, '0');
   const iso = () => new Date().toISOString();
   const tzOff = () => { const o = -new Date().getTimezoneOffset(), a = Math.abs(o); return (o >= 0 ? '+' : '-') + two(Math.floor(a / 60)) + two(a % 60); };
@@ -118,6 +118,7 @@
     data = Object.assign({}, data || {}); if (target && target.entity_id) data.entity_id = target.entity_id;
     const ids = [].concat(data.entity_id || []);
     const key = domain + '.' + service;
+    for (const h of EXT.svc) { let r; try { r = h(domain, service, data, ids); } catch (e) { r = false; } if (r) return Promise.resolve(r === true ? undefined : r); }
     if (domain === 'todo') { todoOp(service, data); return Promise.resolve(); }
     if (key === 'mqtt.publish') { window.dispatchEvent(new CustomEvent('demo-mqtt', {detail: data})); if (CH) CH.postMessage({t: 'mqtt', from: ID, data}); return Promise.resolve(); }
     ids.forEach((id) => {
@@ -136,6 +137,7 @@
     return Promise.resolve();
   }
   function callWS(msg) {
+    for (const h of EXT.ws) { let r; try { r = h(msg); } catch (e) { return Promise.reject(e); } if (r !== undefined) return Promise.resolve(r); }
     const t = msg.type;
     if (t === 'todo/item/list') return Promise.resolve({items: clone(TODO[msg.entity_id] || [])});
     if (t === 'call_service' && msg.domain === 'weather') { const r = {}; [].concat((msg.target || {}).entity_id || 'weather.demo_pogoda').forEach((e) => { r[e] = {forecast: forecast(msg.service_data && msg.service_data.type)}; }); return Promise.resolve({response: r}); }
@@ -144,12 +146,14 @@
     return Promise.resolve({});
   }
   function callApi(method, path) {
+    for (const h of EXT.api) { let r; try { r = h(method, path); } catch (e) { r = undefined; } if (r !== undefined) return Promise.resolve(r); }
     if (/^calendars\//.test(path)) { const m = /start=([^&]+)&end=([^&]+)/.exec(path); return Promise.resolve(m ? events(decodeURIComponent(m[1]), decodeURIComponent(m[2])) : []); }
     if (/^history\/period/.test(path)) return Promise.resolve([[]]);
     if (/^config\/automation\/config\/aurora_guard_prosba_/.test(path)) return Promise.resolve({triggers: [{trigger: 'webhook', webhook_id: 'ag_demo_0123456789abcdef'}]});
     return Promise.resolve({});
   }
   function subscribeMessage(cb, msg) {
+    for (const h of EXT.sub) { let r; try { r = h(cb, msg); } catch (e) { r = undefined; } if (r !== undefined) return Promise.resolve(r); }
     if (msg && msg.type === 'todo/item/subscribe') { const s = {e: msg.entity_id, cb}; subs.push(s); setTimeout(() => cb({items: clone(TODO[s.e] || [])}), 30); return Promise.resolve(() => { const i = subs.indexOf(s); if (i >= 0) subs.splice(i, 1); }); }
     return Promise.resolve(() => {});
   }
@@ -196,7 +200,7 @@
   window.AuroraDemo = {
     hass: snapshot, setUser: (u) => { user = Object.assign({name: 'Rodzic', is_admin: false, id: 'u'}, u); },
     onHass: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, state: (id) => ST[id], set: setState, call: callService, todo: (e) => clone(TODO[e] || []),
-    scenario: scenario, scenarioName: () => SCN,
+    scenario: scenario, scenarioName: () => SCN, E: E, EXT: EXT, services: base.services, setTodo: (e, items) => setTodo(e, items, true), mk: mk, clone: clone, localIso: localIso,
     resetAll: () => { if (CH) CH.postMessage({t: 'reset', from: ID}); location.reload(); }
   };
 })();
