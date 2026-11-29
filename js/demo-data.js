@@ -261,6 +261,30 @@
   E('sensor.f1_last_race_results', 'x', 'Ostatni wyścig', {race_name: 'Grand Prix Bałtyku', round: '18', results: lastRace});
 
   D.set('weather.demo_pogoda', 'partlycloudy', {wind_gust_speed: 27, precipitation: 0.2, uv_index: 2, visibility: 12, dew_point: 6.4}, true);
+  /* F1 na zywo (wymyslony wyscig: zmienia sie okrazenie, odstepy i flaga) */
+  const TYRE = {S: '#ff4d4d', M: '#ffe14d', H: '#f2f2f2'}, fmtT = (sec) => Math.floor(sec / 3600) + ':' + two(Math.floor(sec % 3600 / 60)) + ':' + two(sec % 60), LAPS = 58;
+  let lapNo = 12, t0 = Date.now() - 19 * 60 * 1000, trackSt = 'CLEAR', order = gridOrder.slice();
+  function f1Live() {
+    const el = Math.floor((Date.now() - t0) / 1000), lapT = (i) => (89.4 + i * 0.07).toFixed(3), gaps = []; let g = 0;
+    const drv = order.map((di, pos) => { const d = DRV[di], team = TEAMS[d[2]]; g += pos === 0 ? 0 : 0.6 + ((di * 7 + pos * 3) % 17) / 10 + Math.sin(Date.now() / 20000 + di) * 0.15; gaps.push(g);
+      const lt = 89 + ((di * 13 + lapNo * 7) % 21) / 10; const m = Math.floor(lt / 60), sec = (lt % 60).toFixed(3).padStart(6, '0');
+      return {racing_number: String(di + 1), tla: d[1].slice(0, 3).toUpperCase(), name: d[0] + ' ' + d[1].toUpperCase(), team: team[1], team_color: F1_TEAM_COL[team[0]] || '#aaa', current_position: String(pos + 1), gap_to_leader: pos === 0 ? 'LAP ' + lapNo : '+' + g.toFixed(3),
+        interval_to_position_ahead: pos === 0 ? 'LAP ' + lapNo : '+' + (g - (gaps[pos - 1] || 0)).toFixed(3), in_pit: lapNo === 21 && pos === 9, retired: pos === 15 && lapNo > 8, last_lap_status: {time: m + ':' + sec, lap: lapNo - 1, overall_fastest: pos === 3 && lapNo % 5 === 0, personal_fastest: pos % 4 === 1}, completed_laps: lapNo - 1}; });
+    const fast = drv[3];
+    E('sensor.f1_driver_positions', drv.length, 'Pozycje', {drivers: drv, total_laps: LAPS, fastest_lap: {tla: fast.tla, name: fast.name.charAt(0) + fast.name.slice(1).toLowerCase(), team: fast.team, team_color: fast.team_color, lap: Math.max(2, lapNo - 3), time: '1:28.912'}});
+    E('sensor.f1_current_tyres', drv.length, 'Opony', {drivers: drv.map((d, i) => { const c = i % 5 === 0 ? 'H' : i % 3 === 0 ? 'S' : 'M'; return {tla: d.tla, compound_short: c, compound_color: TYRE[c]}; })});
+    E('sensor.f1_session_status', 'live', 'Status sesji', {meeting_name: 'Grand Prix Zorzy Polarnej'}); E('sensor.f1_current_session', 'Race', 'Sesja', {meeting_name: 'Grand Prix Zorzy Polarnej'});
+    E('sensor.f1_track_status', trackSt, 'Status toru'); E('sensor.f1_race_lap_count', lapNo, 'Okrążenia', {total_laps: LAPS});
+    E('sensor.f1_session_time_remaining', fmtT(Math.max(0, 7200 - el)), 'Pozostały czas'); E('sensor.f1_session_time_elapsed', fmtT(el), 'Upłynęło');
+    E('sensor.f1_race_control', 'x', 'Dyrekcja wyścigu', {message: trackSt === 'YELLOW' ? 'ŻÓŁTA FLAGA W SEKTORZE 2 (OKR. ' + lapNo + ')' : 'ZESPÓŁ SĘDZIÓW: ZDARZENIE W ZAKRĘCIE 4 – BEZ DALSZYCH CZYNNOŚCI'});
+    E('sensor.f1_investigations', 0, 'Kary', {under_investigation: [], penalties: [], no_further_action: []});
+    E('sensor.f1_track_weather', 24, 'Pogoda toru', {air_temperature: 24.3, humidity: 52, rainfall: 0, track_temperature: 33.1});
+    E('sensor.f1_team_radio', new Date().toISOString(), 'Radio zespołu', {driver_name: DRV[order[0]][0] + ' ' + DRV[order[0]][1].toUpperCase(), team_name: TEAMS[DRV[order[0]][2]][1], team_color: F1_TEAM_COL[TEAMS[DRV[order[0]][2]][0]]});
+  }
+  const F1_TEAM_COL = {mercedes: '#27f4d2', ferrari: '#e8002d', mclaren: '#ff8000', red_bull: '#3671c6', alpine: '#0093cc', aston_martin: '#229971', williams: '#64c4ff', haas: '#9a9ea3'};
+  f1Live();
+  setInterval(() => { lapNo = lapNo >= LAPS ? 3 : lapNo + 1; if (Math.random() < 0.15) { const i = 2 + Math.floor(Math.random() * 6); order.splice(i - 1, 2, order[i], order[i - 1]); } trackSt = lapNo % 11 === 0 ? 'YELLOW' : 'CLEAR'; f1Live(); D.set('sensor.f1_race_lap_count', lapNo, {}); }, 25000);
+
   /* ====================== 7. paliwa, pralka ====================== */
   [['on', 6.12, 6.18], ['pb95', 5.94, 5.91], ['lpg', 2.89, 2.89]].forEach((x) => { E('sensor.demo_paliwo_' + x[0], x[1], 'Cena ' + x[0], {unit_of_measurement: 'PLN/l'}); E('sensor.demo_paliwo_' + x[0] + '_wczoraj', x[2], 'Cena ' + x[0] + ' wczoraj', {unit_of_measurement: 'PLN/l'}); });
   E('sensor.demo_pralka_status', 'washing', 'Pralka – status'); E('sensor.demo_pralka_koniec', new Date(Date.now() + 47 * MIN).toISOString(), 'Pralka – koniec', {device_class: 'timestamp'});
