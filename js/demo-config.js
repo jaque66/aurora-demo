@@ -22,6 +22,7 @@ window.DEMO_CFG = {
   hums: [['SALON', 'sensor.demo_salon_h'], ['KUCHNIA', 'sensor.demo_kuchnia_h'], ['OLA', 'sensor.demo_ola_h'], ['KUBA', 'sensor.demo_kuba_h'], ['ŁAZIENKA', 'sensor.demo_lazienka_h']],
   humMin: 35, humMax: 60, offline: [], events: [], f1: {on: true}, tab: {bat: '', chg: ''}, reminders: [], remSlots: [], remWarn: 3, order: [], hide: [], pipeline: '', warn: '',
   media: {active: '', radio: 'media_player.demo_glosnik_salon', tvs: [['media_player.demo_tv', 'Telewizor salon'], ['media_player.demo_dekoder', 'Dekoder 4K']]},
+  tvHome: [['media_player.android_tv', 'Android TV', 'mdi:television'], ['media_player.dekoder_4k_multi', 'Dekoder 4K', 'mdi:set-top-box']],
   radioPlayers: ['media_player.demo_glosnik_salon', 'media_player.demo_glosnik_kuchnia', 'media_player.demo_glosnik_ola'],
   server: {nodes: [{name: 'Serwer domowy', status: 'binary_sensor.demo_srv_status', cpu: 'sensor.demo_srv_cpu', mem: 'sensor.demo_srv_mem'}],
     guests: [{name: 'Home Assistant', kind: 'maszyna wirtualna', status: 'sensor.demo_ha_status', cpu: 'sensor.demo_ha_cpu', mem: 'sensor.demo_ha_mem'}, {name: 'Serwer multimediów', kind: 'kontener', status: 'sensor.demo_media_status', cpu: 'sensor.demo_media_cpu', mem: 'sensor.demo_media_mem'},
