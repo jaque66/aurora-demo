@@ -14,14 +14,14 @@
   var ls = {getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; }, key: function (i) { return Object.keys(mem)[i] || null; }, get length() { return Object.keys(mem).length; }};
   try { Object.defineProperty(window, 'localStorage', {value: ls, configurable: true}); } catch (e) { /* ignore */ } })();
 </script>
-<script src="js/mdi-bundle.js?d=20261129h"></script>
-<script src="js/demo-hass.js?d=20261129h"></script>
-<script src="js/demo-data.js?d=20261129h"></script>
-<script src="js/demo-tv.js?d=20261129h"></script>
-<script src="js/demo-config.js?d=20261129h"></script>
-<script type="module" src="assets/radio-pl-card.js?d=20261129h"></script>
-<script type="module" src="assets/aurora-pulse-card.js?d=20261129h"></script>
-<script type="module" src="assets/aurora-kid-card.js?d=20261129h"></script>
+<script src="js/mdi-bundle.js?d=20261129i"></script>
+<script src="js/demo-hass.js?d=20261129i"></script>
+<script src="js/demo-data.js?d=20261129i"></script>
+<script src="js/demo-tv.js?d=20261129i"></script>
+<script src="js/demo-config.js?d=20261129i"></script>
+<script type="module" src="assets/radio-pl-card.js?d=20261129i"></script>
+<script type="module" src="assets/aurora-pulse-card.js?d=20261129i"></script>
+<script type="module" src="assets/aurora-kid-card.js?d=20261129i"></script>
 <script type="module">
 (function () {
   const q = new URLSearchParams(location.search), v = q.get('v') || 'pulse';
