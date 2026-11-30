@@ -24,6 +24,7 @@
       if (cls === 'illuminance') { const sun = Math.max(0, Math.sin(Math.PI * (hr - 6.5) / 12)); v = Math.max(2, Math.max(cur, 150) * 1.4 * sun * (0.75 + r() * 0.5)); if (hr > 18 && hr < 23) v = Math.max(v, 40 + r() * 60); }
       else if (cls === 'pm25') { v = Math.max(1, cur * 0.7 + 3 + 4 * Math.max(0, Math.sin((hr - 6) / 3)) + 5 * Math.max(0, Math.sin((hr - 17) / 2.2)) + r() * 2.5); }
       else if (cls === 'battery') v = cur;
+      else if (cls === 'power') v = Math.max(0, cur * (0.45 + 0.55 * Math.sin(Math.PI * (hr - 5) / 15) + (r() - 0.5) * 0.25));
       else v = cur + amp * Math.sin((hr - 15) / 24 * 6.2832 + ph * 0.05) - amp * 0.35 + (r() - 0.5) * (cls === 'humidity' ? 1.6 : 0.25);
       out.push({entity_id: id, state: (Math.round(v * 10) / 10).toString(), last_changed: new Date(t).toISOString()});
     }
@@ -284,6 +285,37 @@
   const F1_TEAM_COL = {mercedes: '#27f4d2', ferrari: '#e8002d', mclaren: '#ff8000', red_bull: '#3671c6', alpine: '#0093cc', aston_martin: '#229971', williams: '#64c4ff', haas: '#9a9ea3'};
   f1Live();
   setInterval(() => { lapNo = lapNo >= LAPS ? 3 : lapNo + 1; if (Math.random() < 0.15) { const i = 2 + Math.floor(Math.random() * 6); order.splice(i - 1, 2, order[i], order[i - 1]); } trackSt = lapNo % 11 === 0 ? 'YELLOW' : 'CLEAR'; f1Live(); D.set('sensor.f1_race_lap_count', lapNo, {}); }, 25000);
+
+  /* ====================== termostaty i przeplyw energii (symulacja) ====================== */
+  const CLM = {};
+  function climate(id, name, cur, tgt, mode) {
+    CLM[id] = {cur, tgt, mode, preset: 'none'}; clFix(id);
+  }
+  function clFix(id) {
+    const c = CLM[id], act = c.mode === 'off' ? 'off' : (c.cur < c.tgt - 0.3 ? 'heating' : 'idle');
+    E(id, c.mode, CLN[id], {hvac_modes: ['heat', 'off'], hvac_action: act, current_temperature: Math.round(c.cur * 10) / 10, temperature: c.tgt, min_temp: 7, max_temp: 30, target_temp_step: 0.5, preset_modes: ['none', 'away', 'comfort', 'eco', 'sleep'], preset_mode: c.preset, supported_features: 401});
+  }
+  const CLN = {'climate.demo_termostat_salon': 'Salon', 'climate.demo_termostat_ola': 'Ola', 'climate.demo_termostat_kuba': 'Kuba'};
+  climate('climate.demo_termostat_salon', 'Salon', 21.2, 22, 'heat'); climate('climate.demo_termostat_ola', 'Ola', 20.1, 21, 'heat'); climate('climate.demo_termostat_kuba', 'Kuba', 19.4, 19, 'heat');
+  const PRE = {comfort: 21.5, eco: 18, away: 15.5, sleep: 18.5};
+  X.svc.push((domain, service, data, ids) => {
+    if (domain !== 'climate') return false;
+    ids.forEach((id) => { const c = CLM[id]; if (!c) return;
+      if (service === 'set_temperature') { c.tgt = +data.temperature; c.preset = 'none'; } else if (service === 'set_hvac_mode') c.mode = data.hvac_mode; else if (service === 'set_preset_mode') { c.preset = data.preset_mode; if (PRE[c.preset]) c.tgt = PRE[c.preset]; }
+      clFix(id); D.set(id, ST(id).state, {}); });
+    return true;
+  });
+  setInterval(() => { Object.keys(CLM).forEach((id) => { const c = CLM[id], heating = c.mode !== 'off' && c.cur < c.tgt - 0.3; c.cur += heating ? 0.12 : -0.03; c.cur = Math.max(16, Math.min(27, c.cur)); clFix(id); D.set(id, ST(id).state, {}); }); }, 8000);
+  /* energia: wartosci zalezne od pory dnia; w demo zawsze "dzien", zeby przeplyw byl widoczny */
+  function energy() {
+    const t = Date.now() / 1000, pv = Math.max(0, Math.round(3600 + 1800 * Math.sin(t / 40) + 500 * Math.sin(t / 9))), home = Math.round(980 + 520 * Math.sin(t / 25 + 1) + 160 * Math.sin(t / 7));
+    let bat = Math.max(-3000, Math.min(3000, pv - home)); const soc = Math.round(58 + 22 * Math.sin(t / 120)); if (soc > 94 && bat > 0) bat = 0;
+    const grid = home + bat - pv, W = (id, n, v, dc) => E(id, v, n, {unit_of_measurement: 'W', device_class: 'power', state_class: 'measurement'});
+    W('sensor.demo_moc_pv', 'Produkcja PV', pv); W('sensor.demo_moc_dom', 'Zużycie domu', home); W('sensor.demo_moc_bateria', 'Moc baterii', bat); W('sensor.demo_moc_siec', 'Moc sieci', grid);
+    E('sensor.demo_bateria_soc', soc, 'Bateria', {unit_of_measurement: '%', device_class: 'battery'});
+    [['sensor.demo_pv_dzis', 'Produkcja PV dziś', 14.6], ['sensor.demo_dom_dzis', 'Zużycie domu dziś', 9.8], ['sensor.demo_siec_pobor_dzis', 'Pobór z sieci dziś', 1.7], ['sensor.demo_siec_oddanie_dzis', 'Oddanie do sieci dziś', 6.2]].forEach((x) => E(x[0], x[2], x[1], {unit_of_measurement: 'kWh', device_class: 'energy'}));
+  }
+  energy(); setInterval(() => { energy(); D.set('sensor.demo_moc_pv', ST('sensor.demo_moc_pv').state, {}); }, 4000);
 
   /* ====================== 7. paliwa, pralka ====================== */
   [['on', 6.12, 6.18], ['pb95', 5.94, 5.91], ['lpg', 2.89, 2.89]].forEach((x) => { E('sensor.demo_paliwo_' + x[0], x[1], 'Cena ' + x[0], {unit_of_measurement: 'PLN/l'}); E('sensor.demo_paliwo_' + x[0] + '_wczoraj', x[2], 'Cena ' + x[0] + ' wczoraj', {unit_of_measurement: 'PLN/l'}); });

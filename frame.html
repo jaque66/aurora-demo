@@ -14,14 +14,14 @@
   var ls = {getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; }, key: function (i) { return Object.keys(mem)[i] || null; }, get length() { return Object.keys(mem).length; }};
   try { Object.defineProperty(window, 'localStorage', {value: ls, configurable: true}); } catch (e) { /* ignore */ } })();
 </script>
-<script src="js/mdi-bundle.js?d=20261129zc"></script>
-<script src="js/demo-hass.js?d=20261129zc"></script>
-<script src="js/demo-data.js?d=20261129zc"></script>
-<script src="js/demo-tv.js?d=20261129zc"></script>
-<script src="js/demo-config.js?d=20261129zc"></script>
-<script type="module" src="assets/radio-pl-card.js?d=20261129zc"></script>
-<script type="module" src="assets/aurora-pulse-card.js?d=20261129zc"></script>
-<script type="module" src="assets/aurora-kid-card.js?d=20261129zc"></script>
+<script src="js/mdi-bundle.js?d=20261130a"></script>
+<script src="js/demo-hass.js?d=20261130a"></script>
+<script src="js/demo-data.js?d=20261130a"></script>
+<script src="js/demo-tv.js?d=20261130a"></script>
+<script src="js/demo-config.js?d=20261130a"></script>
+<script type="module" src="assets/radio-pl-card.js?d=20261130a"></script>
+<script type="module" src="assets/aurora-pulse-card.js?d=20261130a"></script>
+<script type="module" src="assets/aurora-kid-card.js?d=20261130a"></script>
 <script type="module">
 (function () {
   const q = new URLSearchParams(location.search), v = q.get('v') || 'pulse';
@@ -30,11 +30,11 @@
   const B = document.getElementById('boot'), P = (t) => { if (B) B.textContent = t; };
   P('1 tworze ' + tag + ' zdefiniowany=' + !!customElements.get(tag) + ' AuroraDemo=' + !!window.AuroraDemo + ' CFG=' + !!window.DEMO_CFG);
   /* Manager: dashboard podstawowy + moduly opcjonalne (tryb v=modules) */
-  const MODV = {zadania: ['zadania'], f1: ['f1'], radio: ['radio'], tv: ['tv']};
+  const MODV = {zadania: ['zadania'], f1: ['f1'], radio: ['radio'], tv: ['tv'], termostaty: ['ogrzewanie'], energia: ['energia']};
   const baseNav = () => ({dock: ['lights', 'events'], tdock: ['rooms', 'klimat', 'multimedia', 'events', 'pogoda', 'powietrze'], menu: ['kalendarz', 'pogoda', 'klimat', 'powietrze', 'baterie', 'multimedia', 'szkola']});
   const buildCfg = (mods) => {
     const c = JSON.parse(JSON.stringify(DEMO_CFG)), nav = baseNav();
-    c.f1 = {on: mods.indexOf('f1') >= 0}; if (mods.indexOf('radio') < 0) c.media = Object.assign({}, c.media, {radio: ''}); if (mods.indexOf('guard') < 0) c.guard = [];
+    c.f1 = {on: mods.indexOf('f1') >= 0}; if (mods.indexOf('energia') < 0) c.energy = null; if (mods.indexOf('termostaty') < 0) c.rooms.forEach(function (r) { delete r.climate; }); if (mods.indexOf('radio') < 0) c.media = Object.assign({}, c.media, {radio: ''}); if (mods.indexOf('guard') < 0) c.guard = [];
     mods.forEach((m) => (MODV[m] || []).forEach((x) => nav.menu.push(x)));
     return {type: 'custom:aurora-pulse-card', empty: true, cfg: c, nav: nav, tv: window.DEMO_TV};
   };

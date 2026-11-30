@@ -1,18 +1,19 @@
 /* Konfiguracja demonstracyjnego dashboardu Aurora Pulse (zmyślony dom: salon, kuchnia, pokoje Oli i Kuby, łazienka, przedpokój). */
 window.DEMO_CFG = {
   rooms: [
-    {id: 'salon', name: 'Salon', icon: 'mdi:sofa-outline', c: 'sky', occ: 'binary_sensor.demo_salon_occ', t: 'sensor.demo_salon_t', h: 'sensor.demo_salon_h', lux: 'sensor.demo_salon_lux', mp: ['media_player.demo_tv', 'media_player.demo_glosnik_salon'],
+    {id: 'salon', name: 'Salon', icon: 'mdi:sofa-outline', c: 'sky', climate: 'climate.demo_termostat_salon', occ: 'binary_sensor.demo_salon_occ', t: 'sensor.demo_salon_t', h: 'sensor.demo_salon_h', lux: 'sensor.demo_salon_lux', mp: ['media_player.demo_tv', 'media_player.demo_glosnik_salon'],
      dev: [['light.demo_salon_led', 'Taśma LED', 'mdi:led-strip-variant'], ['light.demo_salon_lampa', 'Lampa podłogowa', 'mdi:floor-lamp-outline']]},
     {id: 'kuchnia', name: 'Kuchnia', icon: 'mdi:chef-hat', c: 'peach', occ: 'binary_sensor.demo_kuchnia_occ', t: 'sensor.demo_kuchnia_t', h: 'sensor.demo_kuchnia_h', mp: ['media_player.demo_glosnik_kuchnia'],
      dev: [['light.demo_kuchnia_led', 'Blat', 'mdi:countertop-outline'], ['switch.demo_kuchnia_piec', 'Piec', 'mdi:stove']]},
-    {id: 'ola', name: 'Ola', icon: 'mdi:flower-tulip-outline', c: 'rose', occ: 'binary_sensor.demo_ola_occ', t: 'sensor.demo_ola_t', h: 'sensor.demo_ola_h', mp: ['media_player.demo_glosnik_ola'],
+    {id: 'ola', name: 'Ola', icon: 'mdi:flower-tulip-outline', c: 'rose', climate: 'climate.demo_termostat_ola', occ: 'binary_sensor.demo_ola_occ', t: 'sensor.demo_ola_t', h: 'sensor.demo_ola_h', mp: ['media_player.demo_glosnik_ola'],
      dev: [['light.demo_ola_lampa', 'Lampa', 'mdi:lamp-outline'], ['switch.demo_ola_biurko', 'Biurko', 'mdi:desk-lamp']]},
-    {id: 'kuba', name: 'Kuba', icon: 'mdi:controller-classic-outline', c: 'sky', occ: 'binary_sensor.demo_kuba_occ', t: 'sensor.demo_kuba_t', h: 'sensor.demo_kuba_h',
+    {id: 'kuba', name: 'Kuba', icon: 'mdi:controller-classic-outline', c: 'sky', climate: 'climate.demo_termostat_kuba', occ: 'binary_sensor.demo_kuba_occ', t: 'sensor.demo_kuba_t', h: 'sensor.demo_kuba_h',
      dev: [['light.demo_kuba_lampa', 'Lampa', 'mdi:lamp-outline']]},
     {id: 'lazienka', name: 'Łazienka', icon: 'mdi:shower-head', c: 'aqua', occ: 'binary_sensor.demo_lazienka_occ', t: 'sensor.demo_lazienka_t', h: 'sensor.demo_lazienka_h', dev: []},
     {id: 'przedpokoj', name: 'Przedpokój', icon: 'mdi:door-open', c: 'butter', occ: 'binary_sensor.demo_przedpokoj_occ', t: 'sensor.demo_przedpokoj_t', h: 'sensor.demo_przedpokoj_h', lux: 'sensor.demo_przedpokoj_lux', door: 'binary_sensor.demo_door',
      dev: [['switch.demo_przedpokoj_lampa', 'Lampa', 'mdi:lamp-outline']]}
   ],
+  energy: {grid: 'sensor.demo_moc_siec', solar: 'sensor.demo_moc_pv', battery: 'sensor.demo_moc_bateria', soc: 'sensor.demo_bateria_soc', home: 'sensor.demo_moc_dom', gridSign: 'import', batSign: 'charge', solarDay: 'sensor.demo_pv_dzis', homeDay: 'sensor.demo_dom_dzis', gridInDay: 'sensor.demo_siec_pobor_dzis', gridOutDay: 'sensor.demo_siec_oddanie_dzis'},
   out: {t: 'sensor.demo_out_t', h: 'sensor.demo_out_h', weather: 'weather.demo_pogoda'},
   pm: 'sensor.demo_pm25', purifier: 'fan.demo_oczyszczacz', fuel: [['ON', 'sensor.demo_paliwo_on', 'sensor.demo_paliwo_on_wczoraj'], ['PB95', 'sensor.demo_paliwo_pb95', 'sensor.demo_paliwo_pb95_wczoraj'], ['LPG', 'sensor.demo_paliwo_lpg', 'sensor.demo_paliwo_lpg_wczoraj']], cal: ['calendar.demo_rodzina'], calDays: 2,
   lightsOff: ['light.demo_salon_led', 'light.demo_salon_lampa', 'light.demo_kuchnia_led', 'light.demo_ola_lampa', 'light.demo_kuba_lampa', 'switch.demo_ola_biurko', 'switch.demo_kuchnia_piec', 'switch.demo_przedpokoj_lampa'],
