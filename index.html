@@ -37,7 +37,7 @@
   <span class="warn">Dane przykładowe – wymyślona rodzina (Ola i Kuba), wymyślone urządzenia. Nic nie łączy się z prawdziwym domem.</span>
 </header>
 <nav id="tabs">
-  <button data-t="tablet" class="on">Pulse · tablet</button><button data-t="phone">Pulse · telefon</button><button data-t="guard">Aurora Guard</button><button data-t="modules">Manager i moduły</button><button data-t="kids">Dla dzieci</button><button data-t="about">O projekcie</button>
+  <button data-t="tablet" class="on">Pulse · tablet</button><button data-t="phone">Pulse · telefon</button><button data-t="guard">Aurora Guard</button><button data-t="big">Duży dom</button><button data-t="modules">Manager i moduły</button><button data-t="kids">Dla dzieci</button><button data-t="about">O projekcie</button>
 </nav>
 <div id="scn" class="chips" style="margin:12px 0 0"><span style="align-self:center;color:var(--mut,#8a93a6);font-size:13px">Stan domu w podglądzie:</span>
   <button data-s="ok" class="on">✔ Wszystko OK</button><button data-s="warn">⚠ Uwagi</button><button data-s="alarm">🚨 Alarm</button></div>
@@ -45,13 +45,13 @@
   <section id="sec-tablet" class="on">
     <p class="lead">Ekran główny dla tabletu na ścianie: zegar, pogoda, <b>Puls domu</b> (animowany pierścień ze statusem i kategoriami), pokoje z temperaturą i obecnością, światła, wydarzenia i szkoła. Dotknij kafelka, pokoju (wykresy 24 h), pierścienia albo ikon w pasku po lewej: Szkoła (uczniowie, oceny, plan, wiadomości), Multimedia, Radio, Program TV, Historia, Serwer, Formuła 1 i Asystent działają na wymyślonych danych.</p>
     <div class="chips" data-for="f-tablet" id="th-tablet"></div>
-    <div class="dev" data-w="1180" data-h="740"><iframe id="f-tablet" data-src="frame.html?d=20261130j&v=pulse" width="1180" height="740" title="Aurora Pulse – tablet"></iframe></div>
+    <div class="dev" data-w="1180" data-h="740"><iframe id="f-tablet" data-src="frame.html?d=20261130k&v=pulse" width="1180" height="740" title="Aurora Pulse – tablet"></iframe></div>
     <p class="tip">Wskazówka: dotknij pierścienia w środku, aby zobaczyć szczegóły kategorii; ikony w pasku po lewej i menu „Więcej” otwierają widoki (szkoła, multimedia, radio, program TV, historia, serwer, Formuła 1, pogoda, klimat, kalendarz, zadania, Aurora Guard). W Asystencie spróbuj: „włącz światło w salonie”, „jaka temperatura w kuchni”, „włącz radio”.</p>
   </section>
 
   <section id="sec-phone">
     <div class="row">
-      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-phone" data-src="frame.html?d=20261130j&v=pulse" title="Aurora Pulse – telefon"></iframe></div></div><div class="lab">Aurora Pulse na telefonie</div></div>
+      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-phone" data-src="frame.html?d=20261130k&v=pulse" title="Aurora Pulse – telefon"></iframe></div></div><div class="lab">Aurora Pulse na telefonie</div></div>
       <div class="side">
         <h3>Ten sam dashboard na telefonie</h3>
         <p class="lead">Układ dopasowuje się do ekranu. Wybierz motyw – zmienia się cały wygląd, animacje i pierścień Pulsu.</p>
@@ -65,8 +65,8 @@
   <section id="sec-guard">
     <p class="lead">Aurora Guard to aplikacja na telefon dziecka (blokady aplikacji, limity czasu, lokalizacja) sterowana z Home Assistanta. Po lewej widok rodzica w Pulse, po prawej symulacja telefonu dziecka. Obie strony są ze sobą połączone.</p>
     <div class="row">
-      <div style="text-align:center"><div class="dev" data-w="760" data-h="780"><iframe id="f-guard" data-src="frame.html?d=20261130j&v=pulse&open=guard" width="760" height="780" title="Aurora Guard – widok rodzica"></iframe></div><div class="lab">Rodzic: Pulse → Aurora Guard</div></div>
-      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-kidphone" data-src="phone.html?d=20261130j&kid=ola" title="Telefon dziecka"></iframe></div></div><div class="lab">Telefon Oli</div></div>
+      <div style="text-align:center"><div class="dev" data-w="760" data-h="780"><iframe id="f-guard" data-src="frame.html?d=20261130k&v=pulse&open=guard" width="760" height="780" title="Aurora Guard – widok rodzica"></iframe></div><div class="lab">Rodzic: Pulse → Aurora Guard</div></div>
+      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-kidphone" data-src="phone.html?d=20261130k&kid=ola" title="Telefon dziecka"></iframe></div></div><div class="lab">Telefon Oli</div></div>
     </div>
     <div class="row" style="margin-top:18px"><div class="side" style="max-width:900px">
       <h3>Co wypróbować</h3>
@@ -81,21 +81,49 @@
     </div></div>
   </section>
 
+  <section id="sec-big">
+    <p class="lead"><b>Dashboard „na full wypasie”</b> dla dużego domu: kuchnia, salon, dwa pokoje dzieci, garaż, biuro, siłownia i kotłownia. W każdym pomieszczeniu jest <b>termostat</b>, w salonie i pokojach dzieci <b>zasłony</b>, garaż ma <b>bramę garażową</b>, a na zewnątrz jest <b>brama wjazdowa</b>. W kotłowni zobaczysz <b>przepływ energii</b> (PV, bateria, sieć) i <b>pralkę</b>. Głośniki do radia są w kuchni, salonie i pokojach dzieci, a telewizory w salonie i u dzieci. Wszystkie urządzenia i wartości są wymyślone.</p>
+    <div class="row">
+      <div style="text-align:center"><div class="chips" data-for="f-big-tablet" id="th-big" style="justify-content:center"></div><div class="dev" data-w="1180" data-h="740"><iframe id="f-big-tablet" data-src="frame.html?d=20261130k&v=big" width="1180" height="740" title="Duży dom – tablet"></iframe></div><div class="lab">Tablet (ekran ścienny)</div></div>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-big-phone" data-src="frame.html?d=20261130k&v=big" title="Duży dom – telefon"></iframe></div></div><div class="lab">Telefon</div></div>
+      <div class="side">
+        <h3>Co wypróbować</h3>
+        <ol>
+          <li><b>Pokoje</b> – dotknij kafelka pokoju: termostat (nastawa +/-, tryb, preset), światła, zasłony i multimedia w jednym widoku.</li>
+          <li><b>Zasłony i bramy</b> (dock lub menu „Więcej”) – otwórz / zamknij / stop, suwak pozycji, „Odsłoń wszystkie”, brama garażowa i brama wjazdowa w grupie „Na zewnątrz”.</li>
+          <li><b>Kotłownia</b> – przepływ energii (animowany) i status pralki w widoku pokoju; pełny widok w <b>Energia</b>.</li>
+          <li><b>Ogrzewanie</b> – wszystkie 8 termostatów w jednym miejscu.</li>
+          <li><b>Multimedia i Radio</b> – głośniki w kuchni, salonie i pokojach dzieci (w kuchni gra radio), telewizory w salonie i u dzieci.</li>
+        </ol>
+        <h3>Jak to odtworzyć w Aurora Manager</h3>
+        <ol>
+          <li>W kroku <b>Start</b> wybierz obszary (pokoje) i motyw.</li>
+          <li>W kroku <b>Pokoje</b> przypisz termostat każdego pokoju, zaznacz światła, zasłony i bramę garażową; odtwarzacze trafią automatycznie do „Multimediów” pokoju. W kotłowni zaznacz „Pokaż przepływ energii”.</li>
+          <li>W kroku <b>Dom</b> wskaż czujnik pralki i pokój, w którym stoi.</li>
+          <li>W kroku <b>Moduły</b> włącz: <b>Termostaty</b>, <b>Przepływ energii</b>, <b>Zasłony i bramy</b> (tu ustawisz też bramę wjazdową jako „Na zewnątrz”), <b>Radio</b> i <b>Program TV</b>.</li>
+        </ol>
+        <p class="tip">Ten dashboard w demo ma dokładnie taki zapis konfiguracji, jaki tworzy Aurora Manager.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="sec-modules">
     <p class="lead">Aurora Manager tworzy <b>podstawowy dashboard</b> (pokoje, światła, klimat, pogoda, kalendarz, baterie, multimedia) bez dodatkowych integracji. Moduły opcjonalne wybierasz w kreatorze – przy każdym jest notatka, czego wymaga. Zaznacz moduł, aby zobaczyć, jak zmienia dashboard (menu „Więcej”).</p>
     <div class="grid" id="modlist"></div>
-    <div class="dev" data-w="1180" data-h="740"><iframe id="f-modules" data-src="frame.html?d=20261130j&v=modules" width="1180" height="740" title="Aurora Pulse – moduły"></iframe></div>
+    <div class="dev" data-w="1180" data-h="740"><iframe id="f-modules" data-src="frame.html?d=20261130k&v=modules" width="1180" height="740" title="Aurora Pulse – moduły"></iframe></div>
     <p class="tip">Wskazówka: otwórz menu „Więcej” (ikona z kropkami w pasku po lewej), aby zobaczyć widoki włączonych modułów. Radio, Program TV i Formuła 1 wymagają w prawdziwej instalacji zewnętrznych integracji – tu działają na wymyślonych danych, a Manager przy każdym module pokazuje, czego wymaga.</p>
   </section>
   <section id="sec-kids">
     <p class="lead">Dashboardy dzieci w stylu dopasowanym do dziecka: zadania z akceptacją rodzica, pokój (światła z kolorami i jasnością), pogoda, czujnik obecności. Dziecko zaznacza zadanie – ono czeka na akceptację. Rodzic zatwierdza w Pulse i może przyznać bonusowy czas.</p>
     <div class="row">
-      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-ola" data-src="frame.html?d=20261130j&v=ola&user=Ola" title="Dashboard Oli"></iframe></div></div><div class="lab">Ola (motyw jednorożec)</div></div>
-      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-kuba" data-src="frame.html?d=20261130j&v=kuba&user=Kuba" title="Dashboard Kuby"></iframe></div></div><div class="lab">Kuba (motyw gamingowy)</div></div>
+      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-ola" data-src="frame.html?d=20261130k&v=ola&user=Ola" title="Dashboard Oli"></iframe></div></div><div class="lab">Ola (motyw jednorożec)</div></div>
+      <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-kuba" data-src="frame.html?d=20261130k&v=kuba&user=Kuba" title="Dashboard Kuby"></iframe></div></div><div class="lab">Kuba (motyw gamingowy)</div></div>
       <div class="side">
         <h3>Spróbuj</h3>
         <ol><li>W widoku Oli dotknij zadania – dostanie status <b>czeka na akceptację</b>.</li><li>Poniżej, w widoku rodzica, otwórz <b>Zadania</b> i <b>zaakceptuj</b> albo odrzuć – dziecko widzi zmianę od razu.</li><li>Dotknij ikony palety przy lampie, aby zmienić <b>kolor i jasność</b>.</li></ol>
-        <div class="dev" data-w="520" data-h="560"><iframe id="f-parent" data-src="frame.html?d=20261130j&v=pulse&open=zadania" width="520" height="560" title="Zadania – widok rodzica"></iframe></div><div class="lab">Rodzic: Pulse → Zadania</div>
+        <div class="dev" data-w="520" data-h="560"><iframe id="f-parent" data-src="frame.html?d=20261130k&v=pulse&open=zadania" width="520" height="560" title="Zadania – widok rodzica"></iframe></div><div class="lab">Rodzic: Pulse → Zadania</div>
       </div>
     </div>
   </section>
@@ -133,7 +161,7 @@
       box.appendChild(c);
     });
   })();
-  chips('th-tablet', true); chips('th-phone', false);
+  chips('th-tablet', true); chips('th-phone', false); chips('th-big', true);
   function fit() { document.querySelectorAll('.dev').forEach(function (d) { var w = +d.dataset.w, h = +d.dataset.h, av = Math.min(w, window.innerWidth - 40), sc = Math.min(1, av / w), f = d.querySelector('iframe'); f.style.transform = 'scale(' + sc + ')'; d.style.width = Math.round(w * sc) + 'px'; d.style.height = Math.round(h * sc) + 'px'; }); }
   function load(sec) { sec.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; f.removeAttribute('data-src'); }); setTimeout(fit, 50); }
   var SCN = 'ok';
