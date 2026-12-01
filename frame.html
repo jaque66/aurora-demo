@@ -14,15 +14,15 @@
   var ls = {getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; }, key: function (i) { return Object.keys(mem)[i] || null; }, get length() { return Object.keys(mem).length; }};
   try { Object.defineProperty(window, 'localStorage', {value: ls, configurable: true}); } catch (e) { /* ignore */ } })();
 </script>
-<script src="js/mdi-bundle.js?d=20261201g"></script>
-<script src="js/demo-hass.js?d=20261201g"></script>
-<script src="js/demo-data.js?d=20261201g"></script>
-<script src="js/demo-tv.js?d=20261201g"></script>
-<script src="js/demo-config.js?d=20261201g"></script>
-<script>if (new URLSearchParams(location.search).get("v") === "big") document.write('<script src="js/demo-big.js?d=20261201g"><\/script>');</script>
-<script type="module" src="assets/radio-pl-card.js?d=20261201g"></script>
-<script type="module" src="assets/aurora-pulse-card.js?d=20261201g"></script>
-<script type="module" src="assets/aurora-kid-card.js?d=20261201g"></script>
+<script src="js/mdi-bundle.js?d=20261201h"></script>
+<script src="js/demo-hass.js?d=20261201h"></script>
+<script src="js/demo-data.js?d=20261201h"></script>
+<script src="js/demo-tv.js?d=20261201h"></script>
+<script src="js/demo-config.js?d=20261201h"></script>
+<script>if (new URLSearchParams(location.search).get("v") === "big") document.write('<script src="js/demo-big.js?d=20261201h"><\/script>');</script>
+<script type="module" src="assets/radio-pl-card.js?d=20261201h"></script>
+<script type="module" src="assets/aurora-pulse-card.js?d=20261201h"></script>
+<script type="module" src="assets/aurora-kid-card.js?d=20261201h"></script>
 <script type="module">
 (function () {
   const q = new URLSearchParams(location.search), v = q.get('v') || 'pulse';
@@ -43,7 +43,7 @@
   const make = () => {
     if (el) el.remove();
     el = document.createElement(tag);
-    const cfg = v === 'big' ? {type: 'custom:aurora-pulse-card', empty: true, cfg: window.DEMO_BIG, nav: window.DEMO_BIG_NAV, layout: window.DEMO_BIG_LAYOUT, tv: window.DEMO_TV} : v === 'modules' ? buildCfg(mods) : v === 'pulse' ? {type: 'custom:aurora-pulse-card', empty: true, cfg: DEMO_CFG, tv: window.DEMO_TV} : DEMO_KIDS[v];
+    const cfg = v === 'big' ? {type: 'custom:aurora-pulse-card', empty: true, cfg: window.DEMO_BIG, nav: window.DEMO_BIG_NAV, layout: window.DEMO_BIG_LAYOUT, tv: window.DEMO_TV, style: q.get('style') || '', roomCols: q.get('style') ? '2' : ''} : v === 'modules' ? buildCfg(mods) : v === 'pulse' ? {type: 'custom:aurora-pulse-card', empty: true, cfg: DEMO_CFG, tv: window.DEMO_TV} : DEMO_KIDS[v];
     P('2 setConfig'); el.setConfig(cfg); P('3 po setConfig');
     const b = document.getElementById('boot'); if (b) b.remove(); document.body.appendChild(el);
     P('4 hass'); el.hass = AuroraDemo.hass(); P('5 po hass'); window.card = el;
@@ -57,6 +57,7 @@
     if (d.scenario && window.AuroraDemo) { AuroraDemo.scenario(d.scenario); return; }
     if (d.modules && v === 'modules') { mods = d.modules; make(); return; }
     if (d.theme !== undefined && el && el._pRender) { try { if (d.theme) localStorage.setItem('pulse_theme', d.theme); else localStorage.removeItem('pulse_theme'); el._fxK = ''; el._pRender(); el._pVRender(true); } catch (x) { /* ignore */ } }
+    if (d.style !== undefined && el && el._pRender) { try { localStorage.setItem('pulse_style', d.style || 'pulse'); el._pTb(); el._pRender(); el._pVRender(true); } catch (x) { /* ignore */ } }
     if (d.open && el && el._pOpen) { try { el._pOpen(d.open); } catch (x) { /* ignore */ } }
   });
 })();
