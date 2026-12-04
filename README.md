@@ -1,5 +1,7 @@
 # Aurora – interaktywne demo / interactive demo
 
+[![demo](https://img.shields.io/badge/demo-online-brightgreen)](https://jaque66.github.io/aurora-demo/) ![Aurora Manager](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjaque66%2Fdashboard-aurora-manager%2Fmain%2Faurora_manager%2Fconfig.yaml&query=%24.version&label=Aurora%20Manager&color=0078b8)
+
 **▶ Demo online / Live demo: https://jaque66.github.io/aurora-demo/**
 
 **PL** – Interaktywne demo projektu **Aurora**: dashboardu *Aurora Pulse* dla Home Assistanta, widoków dla dzieci (z akceptacją zadań przez rodzica) oraz aplikacji rodzicielskiej *Aurora Guard*. Demo działa w całości w przeglądarce, na **sztucznym domu** (rodzina Ola i Kuba, wymyślone urządzenia i współrzędne) – nie łączy się z żadnym prawdziwym Home Assistantem i nie wysyła żadnych danych.
