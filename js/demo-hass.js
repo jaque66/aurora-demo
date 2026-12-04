@@ -200,7 +200,7 @@
   window.AuroraDemo = {
     hass: snapshot, setUser: (u) => { user = Object.assign({name: 'Rodzic', is_admin: false, id: 'u'}, u); },
     onHass: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, state: (id) => ST[id], set: setState, call: callService, todo: (e) => clone(TODO[e] || []),
-    scenario: scenario, scenarioName: () => SCN, E: E, EXT: EXT, services: base.services, setTodo: (e, items) => setTodo(e, items, true), mk: mk, clone: clone, localIso: localIso,
+    scenario: scenario, scenarioName: () => SCN, E: E, EXT: EXT, services: base.services, entities: base.entities, setTodo: (e, items) => setTodo(e, items, true), mk: mk, clone: clone, localIso: localIso,
     resetAll: () => { if (CH) CH.postMessage({t: 'reset', from: ID}); location.reload(); }
   };
 })();

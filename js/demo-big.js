@@ -145,10 +145,10 @@
     temps: rooms.map((r) => [r.name.toUpperCase().slice(0, 12), r.t]), hums: rooms.map((r) => [r.name.toUpperCase().slice(0, 12), r.h]),
     media: {active: '', radio: 'media_player.bh_glosnik_salon', tvs: [['media_player.bh_tv_salon', 'Telewizor salon'], ['media_player.bh_tv_ola', 'Telewizor Oli'], ['media_player.bh_tv_kuba', 'Telewizor Kuby']]},
     radioPlayers: ['media_player.bh_glosnik_kuchnia', 'media_player.bh_glosnik_salon', 'media_player.bh_glosnik_ola', 'media_player.bh_glosnik_kuba'],
-    events: [], order: [], hide: [], deviceLocks: []
+    vacuums: ['vacuum.demo_robot'], events: [], order: [], hide: [], deviceLocks: []
   });
   window.DEMO_BIG_NAV = {dock: ['lights', 'bramy', 'events'], tdock: ['rooms', 'klimat', 'ogrzewanie', 'energia', 'multimedia', 'radio', 'bramy', 'events', 'pogoda'],
-    menu: ['kalendarz', 'pogoda', 'klimat', 'powietrze', 'baterie', 'multimedia', 'ogrzewanie', 'energia', 'bramy', 'radio', 'tv', 'zadania', 'guard']};
+    menu: ['kalendarz', 'pogoda', 'klimat', 'powietrze', 'baterie', 'multimedia', 'ogrzewanie', 'energia', 'bramy', 'odkurzacz', 'radio', 'tv', 'zadania', 'guard']};
   /* układ ekranu głównego dokładnie jak z kreatora (Aurora Manager, ekran 1280×800): tablet w 3 kolumnach, telefon w kolejności bloków */
   window.DEMO_BIG_LAYOUT = {v: 1, res: [1280, 800], tablet: {native: true, cols: 12, rows: 8, hide: [], blocks: {weather: {x: 0, y: 0, w: 3, h: 2}, school: {x: 0, y: 2, w: 3, h: 3}, now: {x: 0, y: 5, w: 3, h: 3}, clock: {x: 3, y: 0, w: 6, h: 1}, pulse: {x: 3, y: 1, w: 6, h: 4}, lights: {x: 3, y: 5, w: 6, h: 3}, rooms: {x: 9, y: 0, w: 3, h: 8}}},
     phone: {order: ['clock', 'weather', 'pulse', 'now', 'school', 'rooms', 'lights'], hide: []}};
