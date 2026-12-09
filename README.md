@@ -10,6 +10,7 @@
 
 ## Co zobaczysz / What you can try
 - **Pulse · tablet / telefon** – ekran główny, Puls domu (wstęga zamieniająca się w znak statusu), pokoje z wykresami 24 h, światła, kalendarz, pogoda, klimat, zadania oraz wszystkie widoki z menu: **Szkoła** (wymyśleni uczniowie: oceny, plan, sprawdziany, frekwencja, wiadomości), **Multimedia**, **Radio** (wymyślone stacje), **Program TV** (wymyślone kanały), **Historia**, **Serwer**, **Formuła 1** (wymyślone zespoły), **Asystent** (proste polecenia) i **Aurora Guard**; ~10 motywów (Matrix, Jarvis, Vice City, Hologram, Strumienie, **Tech 3D**…).
+- **Aurora Studio** (sekcja „Duży dom”, przełącznik *Pulse / Studio*) – jasne lub ciemne karty, ekran z kafelków, widoki, okna szczegółów i odtwarzacz; ten sam sztuczny dom. *EN: the Studio style on the same made-up home.*
 - **Aurora Guard** – widok rodzica (blokady, limity czasu, statystyki z historią, lokalizacja, „znajdź telefon”, wiadomość na ekran) połączony z symulowanym telefonem dziecka: prośba o więcej czasu → akceptacja w Pulse.
 - **Stan domu w podglądzie** – przełącznik nad zakładkami: ✔ Wszystko OK, ⚠ Uwagi (słabe baterie, wilgoć, chłód, zły PM2.5, otwarte drzwi), 🚨 Alarm (gaz, zalanie, syrena). Wszystkie ramki reagują razem.
 - **Manager i moduły** – dashboard podstawowy oraz moduły opcjonalne (Zadania, Aurora Guard, Formuła 1, Radio, Program TV) z notatkami o wymaganiach; zaznaczenie modułu zmienia menu „Więcej” w podglądzie.

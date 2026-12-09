@@ -84,7 +84,7 @@
   <section id="sec-big">
     <p class="lead"><b>Dashboard „na full wypasie”</b> dla dużego domu: kuchnia, salon, dwa pokoje dzieci, garaż, biuro, siłownia i kotłownia. W każdym pomieszczeniu jest <b>termostat</b>, w salonie i pokojach dzieci <b>zasłony</b>, garaż ma <b>bramę garażową</b>, a na zewnątrz jest <b>brama wjazdowa</b>. W kotłowni zobaczysz <b>przepływ energii</b> (PV, bateria, sieć) i <b>pralkę</b>. Głośniki do radia są w kuchni, salonie i pokojach dzieci, a telewizory w salonie i u dzieci. Wszystkie urządzenia i wartości są wymyślone.</p>
     <div class="row">
-      <div style="text-align:center"><div class="chips" id="st-big" style="justify-content:center"><span style="align-self:center;color:var(--ink2);font-size:13px">Układ:</span><button data-st="" class="on">Pulse</button><button data-st="bento">Kafelki</button></div><div class="chips" data-for="f-big-tablet" id="th-big" style="justify-content:center"></div><div class="dev" data-w="1180" data-h="740"><iframe id="f-big-tablet" data-src="frame.html?d=20261205a&v=big" width="1180" height="740" title="Duży dom – tablet"></iframe></div><div class="lab">Tablet (ekran ścienny)</div></div>
+      <div style="text-align:center"><div class="chips" id="st-big" style="justify-content:center"><span style="align-self:center;color:var(--ink2);font-size:13px">Układ:</span><button data-st="" class="on">Pulse</button><button data-st="studio">Studio</button></div><div class="chips" data-for="f-big-tablet" id="th-big" style="justify-content:center"></div><div class="dev" data-w="1180" data-h="740"><iframe id="f-big-tablet" data-src="frame.html?d=20261205a&v=big" width="1180" height="740" title="Duży dom – tablet"></iframe></div><div class="lab">Tablet (ekran ścienny)</div></div>
     </div>
     <div class="row" style="margin-top:18px">
       <div style="text-align:center"><div class="phone"><div class="scr"><iframe id="f-big-phone" data-src="frame.html?d=20261205a&v=big" title="Duży dom – telefon"></iframe></div></div><div class="lab">Telefon</div></div>
@@ -162,7 +162,7 @@
     });
   })();
   chips('th-tablet', true); chips('th-phone', false); chips('th-big', true);
-  document.getElementById('st-big').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#st-big button').forEach(function (x) { x.classList.toggle('on', x === b); }); document.getElementById('f-big-tablet').contentWindow.postMessage({style: b.dataset.st}, '*'); });
+  document.getElementById('st-big').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#st-big button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['f-big-tablet', 'f-big-phone'].forEach(function (id) { var f = document.getElementById(id); if (f && f.contentWindow) f.contentWindow.postMessage({style: b.dataset.st}, '*'); }); });
   function fit() { document.querySelectorAll('.dev').forEach(function (d) { var w = +d.dataset.w, h = +d.dataset.h, av = Math.min(w, window.innerWidth - 40), sc = Math.min(1, av / w), f = d.querySelector('iframe'); f.style.transform = 'scale(' + sc + ')'; d.style.width = Math.round(w * sc) + 'px'; d.style.height = Math.round(h * sc) + 'px'; }); }
   function load(sec) { sec.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; f.removeAttribute('data-src'); }); setTimeout(fit, 50); }
   var SCN = 'ok';

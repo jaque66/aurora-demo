@@ -3,7 +3,7 @@
 <title>Aurora – ramka demo</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0b1020; overflow: hidden; }
-  aurora-pulse-card, aurora-kid-card { display: block; position: fixed; inset: 0; overflow: auto; }
+  aurora-pulse-card, aurora-studio-card, aurora-kid-card { display: block; position: fixed; inset: 0; overflow: auto; }
   #boot { position: fixed; inset: 0; display: grid; place-items: center; color: #8fa3c8; font: 14px system-ui; }
   :root { --primary-text-color: #e8eefc; --secondary-text-color: #9fb0d0; --card-background-color: #141b30; --primary-color: #7aa2ff; --divider-color: rgba(255,255,255,.12); --secondary-background-color: #1a2340; --primary-background-color: #0b1020; --text-primary-color: #fff; }
 </style></head>
@@ -22,13 +22,14 @@
 <script src="js/demo-config.js?d=20261205a"></script>
 <script>if (new URLSearchParams(location.search).get("v") === "big") document.write('<script src="js/demo-big.js?d=20261205a"><\/script>');</script>
 <script type="module" src="assets/radio-pl-card.js?d=20261205a"></script>
-<script type="module" src="assets/aurora-pulse-card.js?d=20261205a"></script>
+<script type="module" src="assets/aurora-pulse-card.js?d=20261209c"></script>
 <script type="module" src="assets/aurora-kid-card.js?d=20261205a"></script>
+<script type="module" src="assets/aurora-studio-card.js?d=20261209c"></script>
 <script type="module">
 (function () {
   const q = new URLSearchParams(location.search), v = q.get('v') || 'pulse';
   if (q.get('user')) AuroraDemo.setUser({name: q.get('user'), is_admin: false});
-  const isPulse = v === 'pulse' || v === 'modules' || v === 'big', tag = isPulse ? 'aurora-pulse-card' : 'aurora-kid-card';
+  const isPulse = v === 'pulse' || v === 'modules' || v === 'big', sto = v === 'big' && q.get('style') === 'studio', tag = sto ? 'aurora-studio-card' : isPulse ? 'aurora-pulse-card' : 'aurora-kid-card';
   const B = document.getElementById('boot'), P = (t) => { if (B) B.textContent = t; };
   P('1 tworze ' + tag + ' zdefiniowany=' + !!customElements.get(tag) + ' AuroraDemo=' + !!window.AuroraDemo + ' CFG=' + !!window.DEMO_CFG);
   /* Manager: dashboard podstawowy + moduly opcjonalne (tryb v=modules) */
@@ -44,7 +45,7 @@
   const make = () => {
     if (el) el.remove();
     el = document.createElement(tag);
-    const cfg = v === 'big' ? {type: 'custom:aurora-pulse-card', empty: true, cfg: window.DEMO_BIG, nav: window.DEMO_BIG_NAV, layout: window.DEMO_BIG_LAYOUT, tv: window.DEMO_TV, style: q.get('style') || '', roomCols: q.get('style') ? '2' : ''} : v === 'modules' ? buildCfg(mods) : v === 'pulse' ? {type: 'custom:aurora-pulse-card', empty: true, cfg: DEMO_CFG, tv: window.DEMO_TV} : DEMO_KIDS[v];
+    const cfg = v === 'big' ? {type: sto ? 'custom:aurora-studio-card' : 'custom:aurora-pulse-card', empty: true, cfg: window.DEMO_BIG, nav: window.DEMO_BIG_NAV, layout: window.DEMO_BIG_LAYOUT, tv: window.DEMO_TV, style: q.get('style') || '', roomCols: q.get('style') ? '2' : ''} : v === 'modules' ? buildCfg(mods) : v === 'pulse' ? {type: 'custom:aurora-pulse-card', empty: true, cfg: DEMO_CFG, tv: window.DEMO_TV} : DEMO_KIDS[v];
     P('2 setConfig'); el.setConfig(cfg); P('3 po setConfig');
     const b = document.getElementById('boot'); if (b) b.remove(); document.body.appendChild(el);
     P('4 hass'); el.hass = AuroraDemo.hass(); P('5 po hass'); window.card = el;
@@ -58,6 +59,7 @@
     if (d.scenario && window.AuroraDemo) { AuroraDemo.scenario(d.scenario); return; }
     if (d.modules && v === 'modules') { mods = d.modules; make(); return; }
     if (d.theme !== undefined && el && el._pRender) { try { if (d.theme) localStorage.setItem('pulse_theme', d.theme); else localStorage.removeItem('pulse_theme'); el._fxK = ''; el._pRender(); el._pVRender(true); } catch (x) { /* ignore */ } }
+    if (d.style !== undefined && v === 'big') { const u = new URL(location.href); if (d.style === 'studio') u.searchParams.set('style', 'studio'); else u.searchParams.delete('style'); if (u.href !== location.href) location.replace(u.href); return; }   /* Pulse / Studio */
     if (d.style !== undefined && el && el._pRender) { try { localStorage.setItem('pulse_style', d.style || 'pulse'); el._pTb(); el._pRender(); el._pVRender(true); } catch (x) { /* ignore */ } }
     if (d.open && el && el._pOpen) { try { el._pOpen(d.open); } catch (x) { /* ignore */ } }
   });
