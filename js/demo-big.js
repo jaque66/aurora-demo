@@ -75,7 +75,7 @@
     const c = CLM[id], act = c.mode === 'off' ? 'off' : (c.cur < c.tgt - 0.3 ? 'heating' : 'idle'), at = {hvac_modes: ['heat', 'off'], hvac_action: act, current_temperature: Math.round(c.cur * 10) / 10, temperature: c.tgt, min_temp: 7, max_temp: 30, target_temp_step: 0.5, preset_modes: ['none', 'away', 'comfort', 'eco', 'sleep'], preset_mode: c.preset, supported_features: 401};
     if (push) D.set(id, c.mode, at); else E(id, c.mode, c.name, at);
   }
-  R.forEach((r) => { const id = 'climate.bh_termostat_' + r.id; CLM[id] = {cur: r.t - 0.4, tgt: r.tgt, mode: 'heat', preset: 'none', name: 'Termostat ' + r.name}; clFix(id); });
+  R.forEach((r) => { const id = 'climate.bh_termostat_' + r.id; CLM[id] = {cur: r.t - 0.4, tgt: r.tgt + ({salon: 1.5, ola: 1.5}[r.id] || 0), mode: 'heat', preset: 'none', name: 'Termostat ' + r.name}; clFix(id); });
   X.svc.push((domain, service, data, ids) => {
     if (domain !== 'climate') return false;
     ids.forEach((id) => { const c = CLM[id]; if (!c) return;
