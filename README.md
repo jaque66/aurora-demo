@@ -15,6 +15,7 @@
 | Pokoje i widoki z menu: Kamery (ruchome rysunki), Osoby z mapą, Energia, Sport, Automatyzacje, Urządzenia, System (aktualizacje, kopie, restart), Szkoła, Zadania | Rooms and views from the menu: Cameras (animated drawings), People with a map, Energy, Sport, Automations, Devices, System (updates, backups, restart), School, Chores |
 | **Ustawienia → Motyw**: Pulse, Studio, Material You, Zima, Święta albo własne kolory | **Settings → Theme**: Pulse, Studio, Material You, Winter, Holidays or your own colours |
 | **Ustawienia → Domownicy**: własne menu, dock i strona startowa dla każdego konta, „Zobacz jako ta osoba” | **Settings → Household**: own menu, dock and start page for every account, “View as this person” |
+| **Urządzenia**: nowy czujnik okna czeka na nazwę i pokój; **System → Ustawienia HA**: skróty do stron Home Assistanta | **Devices**: a new window sensor waits for a name and a room; **System → HA settings**: shortcuts to Home Assistant pages |
 | **Edytuj**: przesuń, dodaj lub usuń kafelek, osobno dla telefonu, tabletu i komputera | **Edit**: move, add or remove tiles, separately for phone, tablet and desktop |
 | Przycisk **DEMO** przy krawędzi ekranu: wygaszacz, ekran dziecka, telefon dziecka z Aurora Guard, stan domu (spokój, uwagi, alarm), język | The **DEMO** button at the screen edge: screensaver, child's screen, child's phone with Aurora Guard, house state (all good, warnings, alarm), language |
 
