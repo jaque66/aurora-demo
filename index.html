@@ -41,7 +41,7 @@ html, body { margin: 0; height: 100%; background: #0b1020; overflow: hidden; fon
 <script src="js/demo-system.js?v=300a1"></script>
 <script type="module">
 await import('./assets/radio-pl-card.js?v=1.4.0').catch(() => {});
-await import('./assets/aurora-one-card.js?v=3.0.0-dev.4');
+await import('./assets/aurora-one-card.js?v=3.0.0');
 const Q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i), EN = window.AO_DEMO_LANG === 'en', T = (p, e) => (EN ? e : p), BASE = location.pathname + location.search, KID = window.DEMO_KIDS;
 AoDemo.start(); let el = null, scr = '';
 const msg = (t) => { const m = $('msg'); m.textContent = t; m.classList.add('on'); clearTimeout(msg.t); msg.t = setTimeout(() => m.classList.remove('on'), 3200); };
